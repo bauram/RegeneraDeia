@@ -14,10 +14,10 @@
 })();
 
 /* Boletín: el formulario de Framer ya no envía a ningún sitio (recargaba la página con el email
-   en la URL). Ahora da de alta en la lista «Regenera Deià» de Mailchimp (JSONP, sin servidor).
+   en la URL). Ahora da de alta en el grupo «Regenera Deià · Newsletter» de MailerLite (formulario incrustado, sin servidor).
    Si la conexión falla (p. ej. un bloqueador), abre un correo a info@ con el alta. */
 (function () {
-  var MC = 'https://regeneradeia.us6.list-manage.com/subscribe/post?u=0d27a81b0247a735d283f95a2&id=67850fde18';
+  var ML = 'https://assets.mailerlite.com/jsonp/2774299/forms/204380393238955899/subscribe';
   var ca = document.documentElement.lang === 'ca';
   var T = ca ? {
     invalid: 'Escriu una adreça electrònica vàlida.',
@@ -38,18 +38,6 @@
     mailSubject: 'Newsletter sign-up — Regenera Deià',
     mailBody: 'Please add me to the Regenera Deià newsletter: '
   };
-  var n = 0;
-
-  function jsonp(url, ok, fail) {
-    var cb = '__rdmc' + (++n), s = document.createElement('script'), t;
-    function clean() { clearTimeout(t); delete window[cb]; s.remove(); }
-    window[cb] = function (r) { clean(); ok(r); };
-    s.onerror = function () { clean(); fail(); };
-    t = setTimeout(function () { clean(); fail(); }, 12000);
-    s.src = url + '&c=' + cb;
-    document.head.appendChild(s);
-  }
-
   document.querySelectorAll('form').forEach(function (form) {
     var email = form.querySelector('input[name="Email"],input[type="email"]');
     if (!email) return;
@@ -73,24 +61,22 @@
       email.setCustomValidity('');
       busy = true;
       say(T.sending);
-      // b_…: camp parany de Mailchimp contra bots, ha d'anar buit
-      jsonp(MC + '&EMAIL=' + encodeURIComponent(v) + '&b_0d27a81b0247a735d283f95a2_67850fde18=', function (r) {
-        busy = false;
-        var msg = (r && r.msg) || '';
-        if (/already subscribed/i.test(msg)) {            // Mailchimp lo da como éxito o como error
-          email.value = '';
-          say(T.already);
-        } else if (r && r.result === 'success') {
-          email.value = '';
-          say(/confirm/i.test(msg) ? T.confirm : T.done);
-        } else {
-          say(T.error);
-        }
-      }, function () {
-        busy = false;
-        say(noteText);
-        location.href = 'mailto:info@regeneradeia.com?subject=' + encodeURIComponent(T.mailSubject) + '&body=' + encodeURIComponent(T.mailBody + v);
-      });
+      var fd = new FormData();
+      fd.append('fields[email]', v);
+      fd.append('ml-submit', '1');
+      fd.append('anticsrf', 'true');
+      var t = setTimeout(function () { ctl.abort(); }, 12000), ctl = new AbortController();
+      fetch(ML, { method: 'POST', body: fd, signal: ctl.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          clearTimeout(t); busy = false;
+          if (r && r.success) { email.value = ''; say(T.confirm); }
+          else { say(T.error); }
+        })
+        .catch(function () {
+          clearTimeout(t); busy = false; say(noteText);
+          location.href = 'mailto:info@regeneradeia.com?subject=' + encodeURIComponent(T.mailSubject) + '&body=' + encodeURIComponent(T.mailBody + v);
+        });
     });
     email.addEventListener('input', function () { email.setCustomValidity(''); });
   });
