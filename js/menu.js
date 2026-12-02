@@ -88,7 +88,6 @@
     var st = document.createElement('style');
     st.textContent = '.rd-don-row{display:none}' +
       'html.rd-compact .rd-don-bar{display:none!important}' +
-      'html.rd-compact nav.rd-nav [data-framer-name="Links"]>*:has(.framer-locale-picker){display:none!important}' +
       'html.rd-compact nav.rd-nav [data-framer-name="Links"]>.rd-don-row{display:block;padding:14px 0 0!important}' +
       'html.rd-compact .rd-don-row a{display:inline-block!important;padding:12px 22px!important;border-radius:8px;background:rgb(249,196,70);color:rgb(24,24,24);font-weight:600;font-size:16px!important;text-decoration:none}';
     document.head.appendChild(st);
