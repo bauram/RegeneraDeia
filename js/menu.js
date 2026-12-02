@@ -73,6 +73,27 @@
   btn.innerHTML = '<span></span><span></span><span></span>';
   box.appendChild(btn);
 
+  // El botón de donar sale de la barra en móvil y pasa al menú desplegable
+  var don = Array.prototype.filter.call(box.querySelectorAll('a[href*="donate"]'), function (a) { return !links.contains(a); })[0];
+  if (don) {
+    var top = don; while (top.parentNode !== box) top = top.parentNode;
+    top.classList.add('rd-don-bar');
+    var row = document.createElement('div');
+    row.className = 'rd-don-row';
+    var a2 = document.createElement('a');
+    a2.href = don.getAttribute('href');
+    a2.textContent = (don.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40).replace(/^(.+?)\s*\1$/, '$1') || (ca ? 'Fes un donatiu' : 'Donate');
+    row.appendChild(a2);
+    links.appendChild(row);
+    var st = document.createElement('style');
+    st.textContent = '.rd-don-row{display:none}' +
+      'html.rd-compact .rd-don-bar{display:none!important}' +
+      'html.rd-compact nav.rd-nav [data-framer-name="Links"]>*:has(.framer-locale-picker){display:none!important}' +
+      'html.rd-compact nav.rd-nav [data-framer-name="Links"]>.rd-don-row{display:block;padding:14px 0 0!important}' +
+      'html.rd-compact .rd-don-row a{display:inline-block!important;padding:12px 22px!important;border-radius:8px;background:rgb(249,196,70);color:rgb(24,24,24);font-weight:600;font-size:16px!important;text-decoration:none}';
+    document.head.appendChild(st);
+  }
+
   function set(open) {
     nav.classList.toggle('rd-open', open);
     document.documentElement.classList.toggle('rd-lock', open);
