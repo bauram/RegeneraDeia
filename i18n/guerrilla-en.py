@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Genera /amics-del-ramat.html (EN) desde /ca/amics-del-ramat.html (CA es el original).
+"""Genera /guerrilla-grazing.html (EN) desde /ca/guerrilla-grazing.html (CA es el original).
    No editar el EN a mano: cambiar el CA, añadir aquí la traducción y ejecutar:  python3 i18n/guerrilla-en.py
    Falla si una frase de la lista ya no está en el CA, y avisa de los textos sin traducir."""
 import os, re, sys
@@ -134,7 +134,7 @@ T = [
 ]
 def seg(t, tag):
     a = t.index('<' + tag); return t[a:t.index('</' + tag + '>') + len(tag) + 3]
-s = open('ca/amics-del-ramat.html').read()
+s = open('ca/guerrilla-grazing.html').read()
 en = open('donate.html').read()
 for tag in ('nav', 'footer'): s = s.replace(seg(s, tag), seg(en, tag), 1)
 s = re.sub(r'<!--(?! (?:Start|End)).*?-->', '', s, flags=re.S)
@@ -144,8 +144,8 @@ for a, b in T:
 s = MAIL_CA.sub(MAIL_EN, s)
 s = re.sub(r'https://wa\.me/\?text=[^"]*', 'https://wa.me/', s)  # lo rellena el JS
 s = s.replace('lang="ca"><head>', 'lang="en"><head>', 1).replace('"../', '"').replace("'../", "'").replace(', ../', ', ').replace('(../', '(')
-s = s.replace('https://regeneradeia.com/guerrilla-grazing"', 'https://regeneradeia.com/amics-del-ramat"')
-open('amics-del-ramat.html', 'w').write(s)
+s = s.replace('https://regeneradeia.com/ca/guerrilla-grazing"', 'https://regeneradeia.com/guerrilla-grazing"')
+open('guerrilla-grazing.html', 'w').write(s)
 m = s[s.index('<main'):s.index('</main>')]
 txt = re.findall(r'(?:alt|aria-label|title)="([^"]+)"', m) + re.sub(r'<[^>]+>', '|', m).split('|')
 sosp = [t.strip() for t in txt if re.search(r"\b(el|els|les|amb|per|una|del|dels|i|ramat|és)\b|·l|ç", t)]

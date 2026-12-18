@@ -9,7 +9,7 @@
 var CAMPAIGN = {
   name: ['Guerrilla', 'Grazing'],          // títol: primera part + part en cursiva
   stripeUrl: 'https://buy.stripe.com/9B69ATeqe6zWfuK2wscZa07', // enllaç de donació puntual (el mateix que /donate)
-  shareUrl: 'https://regeneradeia.com/guerrilla-grazing',        // URL curta per compartir
+  shareUrl: 'https://regeneradeia.com/ca/guerrilla-grazing',        // URL curta per compartir
   goal: {
     enabled: false,                      // TODO: activar quan l'equip fixi l'objectiu
     goalEur: null,                       // TODO: objectiu de recaptació en € (pendent de l'equip)
@@ -22,7 +22,7 @@ var CAMPAIGN = {
 (function (C) {
   var fullName = C.name.join(' ');
   var EN = document.documentElement.lang === 'en';
-  if (EN) C.shareUrl = 'https://regeneradeia.com/amics-del-ramat?lang=en';
+  if (EN) C.shareUrl = 'https://regeneradeia.com/guerrilla-grazing';
   var shareText = EN
     ? 'This festive season, give Deià living firebreaks. We’re raising €100,000 so a flock can help protect Deià from fire. Make a one-off donation or become a founding partner:'
     : 'Aquestes festes, regala tallafocs vius a Deià. Volem recaptar 100.000 € perquè un ramat ajudi a protegir Deià del foc. Fes una donació puntual o fes-te soci fundador:';
