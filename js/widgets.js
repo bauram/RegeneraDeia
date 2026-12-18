@@ -148,10 +148,9 @@
 })();
 
 
-/* Campanya Guerrilla Grazing: finestra emergent a la portada (18/12/2026). Una vegada per sessió. */
+/* Campanya Guerrilla Grazing: finestra emergent a la portada (18/12/2026). Surt cada vegada que s'obre la portada. */
 (function () {
   if (!/^\/(ca\/?)?(index(\.html)?)?$/.test(location.pathname)) return;
-  try { if (sessionStorage.getItem('rd-gg-pop')) return; } catch (e) {}
   var ca = document.documentElement.lang === 'ca';
   var T = ca
     ? { eb: 'Campanya de Nadal', t: 'Aquestes festes, regala <em>tallafocs vius</em> a Deià', p: 'Volem recaptar 100.000 € perquè un ramat ajudi a protegir Deià del foc.', b: 'Fes un regal al ramat', x: 'Tanca', alt: 'Ovelles del ramat entre oliveres, a Deià', href: '/ca/amics-del-ramat', img: '/images/amics-del-ramat/ovelles-800.jpg' }
@@ -172,10 +171,9 @@
   pop.className = 'rd-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-label', 'Guerrilla Grazing');
   pop.innerHTML = '<div class="rd-pop-box"><button type="button" class="rd-pop-x" aria-label="' + T.x + '">&times;</button><img src="' + T.img + '" alt="' + T.alt + '">' +
     '<div class="rd-pop-txt"><p class="rd-pop-eb">' + T.eb + '</p><p class="rd-pop-t">' + T.t + '</p><p class="rd-pop-p">' + T.p + '</p><a class="rd-pop-b" href="' + T.href + '">' + T.b + '</a></div></div>';
-  function close() { try { sessionStorage.setItem('rd-gg-pop', '1'); } catch (e) {} pop.classList.remove('is-on'); setTimeout(function () { pop.remove(); }, 250); document.removeEventListener('keydown', esc); }
+  function close() { pop.classList.remove('is-on'); setTimeout(function () { pop.remove(); }, 250); document.removeEventListener('keydown', esc); }
   function esc(e) { if (e.key === 'Escape') close(); }
   pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('.rd-pop-x')) close(); });
-  pop.querySelector('.rd-pop-b').addEventListener('click', function () { try { sessionStorage.setItem('rd-gg-pop', '1'); } catch (e) {} });
   setTimeout(function () {
     document.head.appendChild(css); document.body.appendChild(pop); document.addEventListener('keydown', esc);
     requestAnimationFrame(function () { pop.classList.add('is-on'); });
