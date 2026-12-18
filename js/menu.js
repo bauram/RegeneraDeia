@@ -23,6 +23,11 @@
     a.setAttribute('href', ca ? '/ca/amics-del-ramat' : '/amics-del-ramat');
     a.removeAttribute('aria-current');
     links.insertBefore(item, first);
+    /* Amb un enllaç més, el menú s'estreny perquè hi càpiga dins les línies */
+    var st = document.createElement('style');
+    st.textContent = '@media (max-width:1560px){html:not(.rd-compact) nav.rd-nav [data-framer-name="Links"]{gap:14px!important}' +
+      'html:not(.rd-compact) nav.rd-nav [data-framer-name="Links"] a{font-size:14px!important;white-space:nowrap}}';
+    document.head.appendChild(st);
   })();
 
   var css = document.createElement('style');
