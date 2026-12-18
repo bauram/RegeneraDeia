@@ -20,7 +20,7 @@
     if (!a) return;
     item.classList.add('rd-gg');
     a.textContent = 'Guerrilla Grazing';
-    a.setAttribute('href', ca ? '/ca/guerrilla-grazing' : '/guerrilla-grazing');
+    a.setAttribute('href', ca ? '/ca/amics-del-ramat' : '/guerrilla-grazing');
     a.removeAttribute('aria-current');
     links.insertBefore(item, first);
     /* Amb un enllaç més, el menú s'estreny perquè hi càpiga dins les línies */

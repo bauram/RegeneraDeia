@@ -154,7 +154,7 @@
   try { if (sessionStorage.getItem('rd-gg-pop')) return; } catch (e) {}
   var ca = document.documentElement.lang === 'ca';
   var T = ca
-    ? { eb: 'Campanya de Nadal', t: 'Aquestes festes, regala <em>tallafocs vius</em> a Deià', p: 'Volem recaptar 100.000 € perquè un ramat ajudi a protegir Deià del foc.', b: 'Fes un regal al ramat', x: 'Tanca', alt: 'Ovelles del ramat entre oliveres, a Deià', href: '/ca/guerrilla-grazing', img: '/images/amics-del-ramat/ovelles-800.jpg' }
+    ? { eb: 'Campanya de Nadal', t: 'Aquestes festes, regala <em>tallafocs vius</em> a Deià', p: 'Volem recaptar 100.000 € perquè un ramat ajudi a protegir Deià del foc.', b: 'Fes un regal al ramat', x: 'Tanca', alt: 'Ovelles del ramat entre oliveres, a Deià', href: '/ca/amics-del-ramat', img: '/images/amics-del-ramat/ovelles-800.jpg' }
     : { eb: 'Christmas campaign', t: 'This festive season, give Deià <em>living firebreaks</em>', p: 'We’re raising €100,000 so a flock can help protect Deià from fire.', b: 'Give a gift to the flock', x: 'Close', alt: 'Sheep from the flock among olive trees in Deià', href: '/guerrilla-grazing', img: '/images/amics-del-ramat/ovelles-800.jpg' };
   var css = document.createElement('style');
   css.textContent =

@@ -9,7 +9,7 @@
 var CAMPAIGN = {
   name: ['Guerrilla', 'Grazing'],          // títol: primera part + part en cursiva
   stripeUrl: 'https://buy.stripe.com/9B69ATeqe6zWfuK2wscZa07', // enllaç de donació puntual (el mateix que /donate)
-  shareUrl: 'https://regeneradeia.com/ca/guerrilla-grazing',        // URL curta per compartir
+  shareUrl: 'https://regeneradeia.com/ca/amics-del-ramat',        // URL curta per compartir
   goal: {
     enabled: false,                      // TODO: activar quan l'equip fixi l'objectiu
     goalEur: null,                       // TODO: objectiu de recaptació en € (pendent de l'equip)
