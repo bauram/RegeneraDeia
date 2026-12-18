@@ -21,7 +21,9 @@
   }
   // Catalán por defecto (?lang=en fuerza el inglés)
   if (/[?&]lang=en\b/.test(location.search)) set('en');
-  if (!isCa && get() !== 'en') { location.replace(target(true) + location.search.replace(/[?&]lang=ca\b/, '') + location.hash); return; }
+  // Excepció: l'enllaç directe de la campanya en anglès es respecta (18/12/2026)
+  var direct = /^\/guerrilla-grazing(\.html)?\/?$/.test(path);
+  if (!isCa && !direct && get() !== 'en') { location.replace(target(true) + location.search.replace(/[?&]lang=ca\b/, '') + location.hash); return; }
   if (isCa && /[?&]lang=ca\b/.test(location.search)) set('ca');
 
   // Desplegable: bandera + idioma + flecha. Uno en la barra de escritorio (sustituye al
