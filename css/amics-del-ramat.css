@@ -1,0 +1,564 @@
+/* Amics del Ramat — campanya de Nadal (ESBORRANY, noindex).
+   Tokens, tipografies i botons del lloc (Instrument Serif + Inter, crema / verd fosc / verd Regenera, radi 8px).
+   MOBILE FIRST: base dissenyada a 375px; s'amplia a 720px i 1024px. Res depèn de :hover. */
+
+.adr {
+  --cream: var(--token-a473ad64-ab8d-4ca3-9d0e-20d39b42bc08, rgb(249, 245, 235));
+  --sand: var(--token-701a9c0b-a40d-4ccc-a39b-10831fcb16e9, rgb(236, 231, 217));
+  --ink: var(--token-bdea36de-cbdf-4a10-83f7-2aa0fbb32f7f, rgb(22, 35, 27));
+  --ink-70: rgba(22, 35, 27, 0.74);
+  --line: var(--token-7ca9000c-8dbd-4bcc-9dac-66bb80f5149d, rgba(22, 35, 27, 0.16));
+  --green: rgb(31, 184, 90);
+  --green-dark: rgb(21, 122, 61);
+  --berry: rgb(176, 42, 36);            /* vermell nadalenc */
+  --berry-dark: rgb(146, 32, 27);
+  --gold: rgb(241, 196, 84);
+  --serif: "Instrument Serif", "Instrument Serif Placeholder", Georgia, serif;
+  --sans: "Inter", "Inter Placeholder", system-ui, -apple-system, sans-serif;
+  --nav-h: 64px;                         /* alçada de la capçalera fixa del lloc */
+  width: 100%;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.45;
+  background: var(--cream);
+  overflow-x: clip;
+}
+.adr *, .adr *::before, .adr *::after { box-sizing: border-box; }
+.adr img { display: block; max-width: 100%; }
+.adr [hidden] { display: none !important; }
+:where(.adr) p { margin: 0; }
+:where(.adr) :is(h1, h2, h3) { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
+:where(.adr) ul { list-style: none; padding: 0; margin: 0; }
+
+.adr-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.adr-section { padding: 48px 0; }
+.adr-section + .adr-section { border-top: 1px solid var(--line); }
+.adr-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 12px/1.2 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--green-dark); margin-bottom: 10px;
+}
+.adr-h2 { font-size: clamp(36px, 10.5vw, 60px); margin-bottom: 22px; }
+.adr-h2 em { font-style: italic; color: var(--berry); }
+
+.adr-draft {
+  display: inline-block; background: var(--berry); color: #fff; border-radius: 999px;
+  font: 600 11px/1.3 var(--sans); padding: 5px 10px; margin-bottom: 10px;
+}
+
+/* Botons: mínim 52px d'alçada (objectiu tàctil ≥ 48px) */
+.adr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 14px 22px; border-radius: 8px;
+  font: 600 16px/1.2 var(--sans); text-decoration: none; cursor: pointer; text-align: center;
+  border: 1px solid transparent; transition: transform .15s ease, background-color .15s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.adr-btn:active { transform: scale(0.97); }
+.adr-btn:focus-visible, .adr-flock:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.adr-btn--dark { background: var(--ink); color: var(--cream); }
+.adr-btn--red { background: var(--berry); color: #fff; box-shadow: 0 10px 24px -12px rgba(176, 42, 36, 0.8); }
+.adr-btn--red:active { background: var(--berry-dark); }
+.adr-btn--border { background: transparent; color: var(--ink); border-color: var(--ink); }
+.adr-btn--glass { background: rgba(249, 245, 235, 0.16); color: var(--cream); border-color: rgba(249, 245, 235, 0.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.adr-btn--wa { background: rgb(18, 140, 76); color: #fff; }
+.adr-btn--block { width: 100%; }
+.adr-btn--grow { flex: 1 1 auto; }
+.adr-btn--icon { width: 56px; min-width: 56px; padding: 0; flex: none; }
+.adr-btn svg { width: 20px; height: 20px; flex: none; }
+@media (hover: hover) {
+  .adr-btn--dark:hover { background: rgb(36, 56, 44); }
+  .adr-btn--red:hover { background: var(--berry-dark); }
+  .adr-btn--border:hover { background: rgba(22, 35, 27, 0.06); }
+  .adr-btn--wa:hover { background: rgb(14, 117, 63); }
+}
+
+/* ---------- 1. Hero (mòbil: foto a pantalla completa amb el text a sobre) ---------- */
+.adr-hero {
+  position: relative; isolation: isolate; color: var(--cream);
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: flex-end;
+  padding: calc(var(--nav-h) + 16px) 0 calc(24px + env(safe-area-inset-bottom));
+  background: var(--ink);
+}
+.adr-hero-photo { position: absolute; inset: 0; z-index: -1; }
+.adr-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.adr-hero-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(22, 35, 27, 0.05) 20%, rgba(22, 35, 27, 0.55) 48%, rgba(22, 35, 27, 0.94) 100%);
+}
+.adr-eyebrow--hero {
+  color: var(--ink); background: var(--gold); border-radius: 999px; padding: 6px 11px; letter-spacing: 0.04em;
+}
+.adr-hero-inner > .adr-draft, .adr-hero-inner > .adr-eyebrow { display: table; }
+.adr-hero h1 { font-size: clamp(54px, 16.5vw, 112px); line-height: 0.92; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.3); }
+.adr-hero h1 em { display: block; font-style: italic; color: var(--gold); }
+.adr-hero-lead { font-family: var(--serif); font-size: clamp(24px, 6.8vw, 34px); line-height: 1.12; margin-top: 10px; }
+.adr-hero-sub { color: rgba(249, 245, 235, 0.86); margin-top: 6px; font-size: 15px; }
+.adr-hero-ctas { display: flex; gap: 10px; margin-top: 18px; }
+.adr-hero-ctas .adr-btn--red { min-height: 56px; font-size: 17px; }
+
+/* ---------- 2. Per què importa ---------- */
+.adr-why { display: grid; gap: 10px; }
+.adr-why li {
+  display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+}
+.adr-why-ico { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--sand); font-size: 24px; line-height: 1; }
+.adr-why h3 { font-size: 24px; margin-bottom: 2px; }
+.adr-why p { color: var(--ink-70); font-size: 15px; }
+
+/* ---------- 3. Xifra ---------- */
+.adr-proof { background: var(--ink); color: var(--cream); border-top: 0 !important; text-align: center; }
+.adr-proof .adr-eyebrow { color: var(--green); }
+.adr-big { font-family: var(--serif); font-size: clamp(110px, 38vw, 220px); line-height: 0.9; color: var(--green); }
+.adr-proof-text { font-family: var(--serif); font-size: clamp(24px, 6.5vw, 34px); line-height: 1.15; max-width: 560px; margin: 8px auto 0; }
+.adr-source { margin-top: 16px; font-size: 12px; color: rgba(249, 245, 235, 0.72); }
+
+/* ---------- 4. Coneix el ramat: carrusel amb scroll-snap ---------- */
+.adr-flock-sec .adr-h2 { margin-bottom: 16px; }
+.adr-flock {
+  display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 20px; padding: 10px 20px 14px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.adr-flock::-webkit-scrollbar { display: none; }
+.adr-card {
+  flex: 0 0 72%; max-width: 280px; scroll-snap-align: start;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+}
+.adr-card:nth-child(odd) { transform: rotate(-1deg); }
+.adr-card:nth-child(even) { transform: rotate(1deg); }
+.adr-ph {
+  aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative;
+  background: repeating-linear-gradient(45deg, var(--sand), var(--sand) 10px, rgb(242, 237, 224) 10px, rgb(242, 237, 224) 20px);
+  font-size: 52px; line-height: 1;
+}
+.adr-ph small {
+  position: absolute; left: 8px; top: 8px; font: 700 10px/1 var(--sans); letter-spacing: .06em;
+  text-transform: uppercase; background: var(--cream); border: 1px dashed var(--ink-70);
+  color: var(--ink); padding: 4px 6px; border-radius: 4px;
+}
+.adr-card-body { padding: 14px 16px 16px; }
+.adr-card h3 { font-size: 30px; }
+.adr-breed { font-size: 13px; color: var(--green-dark); font-weight: 600; margin: 2px 0 6px; }
+.adr-card p.adr-quote { font-size: 15px; color: var(--ink-70); line-height: 1.35; }
+.adr-swipe { padding: 0 20px; font-size: 13px; font-weight: 600; color: var(--ink-70); }
+
+/* ---------- 5. Donació ---------- */
+.adr-donate { background: var(--sand); }
+.adr-donate-box {
+  background: #fff; border-radius: 8px; padding: 24px 16px 20px; border: 1px solid var(--line);
+  max-width: 560px; margin: 0 auto; box-shadow: 0 24px 48px -32px rgba(22, 35, 27, 0.5); text-align: center;
+}
+.adr-donate-box .adr-h2 { margin-bottom: 10px; }
+.adr-urgency {
+  display: inline-block; font-size: 14px; color: var(--berry-dark); background: rgba(176, 42, 36, 0.08);
+  border-radius: 999px; padding: 6px 12px; margin-bottom: 18px;
+}
+
+/* Objectiu (amagat per defecte) */
+.adr-goal { text-align: left; margin: 0 0 18px; }
+.adr-goal-top { font-size: 14px; color: var(--ink-70); margin-bottom: 8px; }
+.adr-goal-top strong { font: 400 28px/1 var(--serif); color: var(--ink); margin-right: 4px; }
+.adr-goal-track { height: 14px; border-radius: 999px; background: var(--sand); overflow: hidden; }
+.adr-goal-fill {
+  height: 100%; width: 0; border-radius: inherit; transition: width 1.2s cubic-bezier(.2, .8, .2, 1);
+  background: repeating-linear-gradient(-45deg, var(--berry), var(--berry) 10px, rgb(196, 62, 54) 10px, rgb(196, 62, 54) 20px);
+}
+
+/* Targetes d'impacte (informatives, 2x2) */
+.adr-impact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; text-align: left; }
+.adr-impact-card {
+  position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px;
+  padding: 16px 14px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--cream);
+}
+.adr-impact-eur { font: 400 40px/0.95 var(--serif); }
+.adr-impact-txt { font-size: 14px; line-height: 1.3; color: var(--ink-70); }
+.adr-impact-ico { position: absolute; right: 10px; top: 12px; font-size: 22px; line-height: 1; }
+.adr-impact-card--top { border: 2px solid var(--berry); background: #fff; box-shadow: 0 10px 24px -16px rgba(176, 42, 36, 0.7); }
+.adr-impact-card--top .adr-impact-eur { color: var(--berry); }
+.adr-impact-badge {
+  position: absolute; top: -11px; left: 12px; background: var(--berry); color: #fff;
+  font: 700 11px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px;
+}
+.adr-donate-cta { margin-top: 18px; min-height: 60px; font-size: 18px; }
+.adr-secure { display: block; margin-top: 10px; font-size: 13px; color: var(--ink-70); }
+.adr-secure svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 5px; }
+.adr-fine { margin-top: 12px; font-size: 12px; color: var(--ink-70); }
+.adr-soon {
+  display: flex; width: fit-content; align-items: center; gap: 8px; margin: 18px auto 0;
+  font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1px dashed var(--ink-70);
+}
+
+/* ---------- 6. Gràcies ---------- */
+.adr-thanks { display: grid; gap: 10px; }
+.adr-thanks li { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.adr-thanks li > span { font-size: 30px; line-height: 1; }
+.adr-thanks h3 { font-size: 24px; }
+.adr-thanks p { font-size: 15px; color: var(--ink-70); }
+
+/* ---------- 7. Qui hi ha darrere ---------- */
+.adr-people { display: grid; gap: 10px; }
+.adr-group { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.adr-group h3 { font-size: 24px; margin-bottom: 8px; }
+.adr-person { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.adr-person + .adr-person { border-top: 1px solid var(--line); }
+.adr-avatar { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--green-dark); color: var(--cream); font: 600 14px/1 var(--sans); }
+.adr-person strong { display: block; font-weight: 600; }
+.adr-person div span { font-size: 14px; color: var(--ink-70); }
+.adr-part { margin-top: 18px; font-family: var(--serif); font-size: 22px; text-align: center; }
+.adr-part a { color: var(--green-dark); }
+
+/* ---------- 8. Comparteix + 9. Kit ---------- */
+.adr-share, .adr-kit { text-align: center; }
+.adr-share-lead { color: var(--ink-70); margin: -10px auto 20px; max-width: 460px; }
+.adr-share-btns { display: grid; gap: 10px; max-width: 420px; margin: 0 auto; }
+.adr-kit { background: var(--sand); }
+.adr-kit-box { max-width: 560px; margin: 0 auto; display: grid; gap: 12px; }
+.adr-kit-msg {
+  white-space: pre-line; text-align: left; background: #fff; border: 1.5px dashed var(--ink-70); border-radius: 8px;
+  padding: 16px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all;
+}
+
+/* ---------- Barra fixa (mòbil) ---------- */
+.adr-sticky {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(249, 245, 235, 0.96); border-top: 1px solid var(--line);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 -8px 24px -16px rgba(22, 35, 27, 0.5);
+  transform: translateY(110%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s;
+}
+.adr-sticky.is-on { transform: none; visibility: visible; transition: transform .25s ease; }
+.adr-sticky-txt { font: 400 20px/1.1 var(--serif); white-space: nowrap; }
+.adr-sticky .adr-btn { flex: 1 1 auto; min-height: 52px; }
+@media (max-width: 719px) {
+  body.adr-page { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 359px) { .adr-sticky-txt { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .adr *, .adr *::before, .adr *::after, .adr-sticky { transition: none !important; }
+  .adr-card { transform: none !important; }
+  .adr-flock { scroll-behavior: auto; }
+}
+
+/* ---------- Tauleta i escriptori ---------- */
+@media (min-width: 720px) {
+  .adr-wrap { padding: 0 32px; }
+  .adr-section { padding: 88px 0; }
+  .adr-h2 { margin-bottom: 28px; }
+  .adr-sticky { display: none; }
+
+  .adr-hero { min-height: 0; display: block; color: var(--ink); background: var(--cream); padding: calc(var(--nav-h) + 72px) 0 80px; }
+  .adr-hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: center; }
+  .adr-hero-inner > * { grid-column: 1; justify-self: start; }
+  .adr-hero-inner > h1, .adr-hero-inner > .adr-hero-ctas { justify-self: stretch; }
+  .adr-hero-inner > .adr-hero-photo { position: relative; inset: auto; z-index: 0; grid-column: 2; grid-row: 1 / span 7; align-self: center; }
+  .adr-hero-photo img { height: auto; aspect-ratio: 4 / 3; }
+  .adr-hero-photo img { border-radius: 8px; transform: rotate(-1.5deg); box-shadow: 0 18px 40px -18px rgba(22, 35, 27, 0.45); }
+  .adr-hero-photo::after { display: none; }
+  .adr-hero h1 { text-shadow: none; }
+  .adr-hero h1 em { color: var(--green-dark); }
+  .adr-hero-sub { color: var(--ink-70); font-size: 17px; }
+  .adr-hero-ctas { max-width: 420px; }
+  .adr-btn--glass { background: transparent; color: var(--ink); border-color: var(--ink); }
+
+  .adr-why { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .adr-why li { grid-template-columns: 1fr; padding: 24px; align-items: start; }
+
+  .adr-flock { max-width: 1120px; margin: 0 auto; padding: 10px 32px 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; overflow: visible; }
+  .adr-card { max-width: none; }
+  .adr-swipe { display: none; }
+
+  .adr-donate-box { padding: 40px; }
+  .adr-impact { gap: 14px; }
+  .adr-impact-card { min-height: 148px; padding: 20px 18px 16px; }
+  .adr-impact-eur { font-size: 48px; }
+  .adr-impact-txt { font-size: 15px; }
+
+  .adr-thanks, .adr-people { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .adr-share-btns { grid-template-columns: repeat(3, auto); justify-content: center; max-width: none; }
+}
+@media (min-width: 1024px) {
+  .adr-hero { padding-top: calc(var(--nav-h) + 96px); padding-bottom: 104px; }
+}
+
+.adr-hero .adr-cap{position:absolute;right:10px;bottom:6px;z-index:3;margin:0;font-size:11px;color:#fff;opacity:.75;text-shadow:0 1px 3px #000}
+.adr-impact-card{align-items:center;text-align:center;justify-content:center}
+
+/* Aire de la portada de Regenera Deià: foto plena, ambre, banda verda, píndola rosa */
+.adr { --berry: rgb(62,138,68); --berry-dark: rgb(46,108,52); --gold: rgb(249,196,70); --amber: rgb(249,196,70); }
+.adr-btn--amber { background: var(--amber); color: rgb(24,24,24); }
+.adr-hero h1, .adr-hero h1 em { color: rgb(249,245,235); }
+.adr-hero-ctas { flex-wrap: wrap; }
+.adr-pill { display: inline-block; background: rgb(236,100,160); color: #fff; border-radius: 999px; padding: 6px 16px; font-size: 14px; margin-bottom: 14px; }
+.adr-adopt { background: #fff; }
+.adr-adopt h2 em { color: var(--berry); }
+.adr-statement { font-size: clamp(22px,5.6vw,32px); line-height: 1.3; max-width: 760px; }
+.adr-statement .o { color: rgb(232,140,40); } .adr-statement .g { color: var(--berry); }
+.adr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 10px; }
+.adr-chips li { background: rgb(232,243,230); color: var(--berry-dark); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+.adr-adopt-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 26px 0 14px; }
+.adr-adopt-card { background: var(--cream); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.adr-adopt-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.adr-adopt-card div { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.adr-adopt-card h3 { font-size: 36px; } .adr-adopt-card .adr-btn { margin-top: auto; }
+.adr-breed { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--berry-dark); }
+.adr-proof { background: rgb(62,138,68); color: rgb(249,245,235); text-align: center; }
+.adr-proof * { color: inherit !important; }
+@media (min-width: 640px) { .adr-adopt-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .adr-adopt-grid { grid-template-columns: repeat(4,1fr); } }
+
+.adr-video figure{margin:0 auto;max-width:380px}.adr-video video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}.adr-video figcaption{margin-top:8px}.adr-video{text-align:center}.adr-video h2 em{color:var(--berry)}
+
+.adr-intro { max-width: 760px; margin: 0 0 20px; color: var(--ink-70); }
+@media (min-width: 720px) { .adr-why.adr-why--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .adr-why.adr-why--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.adr-adopt .adr-fine a { text-decoration: underline; }
+/* sense emojis: llistes a una sola columna */
+.adr-page li:has(> div:only-child), li:has(> div:only-child > h3) { grid-template-columns: 1fr; }
+.adr-ig { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 20px; }
+.adr-ig figure { margin: 0; }
+.adr-ig iframe { width: 100%; height: 640px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.adr-gift { display: block; text-align: center; margin-top: 10px; font-weight: 600; font-size: 15px; text-decoration: underline; }
+a.adr-impact-card { display: block; text-decoration: none; color: inherit; text-align: center; border: 2px solid var(--berry); }
+.adr-impact li { display: grid; }
+.adr-impact a.adr-impact-card { min-height: 0; height: auto; padding: 14px 8px; }
+.adr-vthumb { display: flex; align-items: flex-end; justify-content: center; width: 100%; aspect-ratio: 16/9; margin-top: 20px; padding: 16px; border: 0; border-radius: 8px; background: #000 center/cover; cursor: pointer; }
+.adr-vthumb span { background: var(--amber); color: #1c1c1c; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 18px; }
+.adr-vpop { width: min(96vw, 1100px); padding: 0; border: 0; background: transparent; margin: auto; overflow: visible; }
+.adr-vpop::backdrop { background: rgba(0,0,0,.85); }
+.adr-vpop video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 8px; }
+.adr-vclose { position: absolute; right: 0; top: -48px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+
+/* Objectiu i maneres de donar suport */
+.adr-ways { display: grid; gap: 14px; }
+.adr .adr-ways li { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+.adr-ways h3 { font-size: 28px; }
+.adr-ways p { color: var(--ink-70); font-size: 15px; }
+.adr-ways .adr-btn { margin-top: auto; }
+@media (min-width: 720px) { .adr-ways { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; } }
+.adr-impact--3 { grid-template-columns: 1fr 1fr; }
+.adr-impact--3 li:last-child { grid-column: 1 / -1; }
+/* Escriptori: el hero té fons crema, el títol ha d'anar fosc */
+@media (min-width: 720px) { .adr-hero h1 { color: var(--ink); } .adr-hero h1 em { color: var(--green-dark); } }
+
+/* Segona pantalla: foc */
+.adr-fire { display: grid; background: rgb(17, 28, 21); color: rgb(249, 245, 235); }
+.adr-fire-txt { padding: 56px 20px; align-self: center; }
+.adr-fire h2 { font-size: clamp(42px, 11vw, 76px); }
+.adr-fire h2 em { color: var(--green); }
+.adr-fire p { margin-top: 18px; max-width: 460px; color: rgba(249, 245, 235, .82); }
+.adr-fire figure { margin: 0; position: relative; min-height: 320px; }
+.adr-fire img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.adr-fire figcaption { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: #fff; text-shadow: 0 1px 3px #000; }
+@media (min-width: 720px) { .adr-fire { grid-template-columns: 3fr 2fr; min-height: 560px; } .adr-fire-txt { padding: 72px 48px 72px max(32px, calc((100vw - 1056px) / 2)); } }
+.adr .adr-impact--gift { grid-template-columns: 1fr; }
+.adr .adr-impact--gift a.adr-impact-card { display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 16px; }
+.adr-bigger { margin-top: 14px; font-weight: 600; } .adr-bigger a { color: var(--green-dark); text-decoration: underline; }
+.adr-impact--gift .adr-impact-eur { white-space: nowrap; flex: none; margin-right: 12px; } .adr-impact--gift .adr-impact-txt { text-align: right; }
+
+/* 16/12: canvis de na Jule (fotos i regals) */
+.adr-gift-photo { margin: 0 0 22px; }
+.adr-gift-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.adr-gift-photo figcaption { font-size: 12px; color: var(--ink-70); margin-top: 6px; text-align: left; }
+.adr-impact--gift .adr-impact-img { width: 84px; height: 60px; object-fit: cover; border-radius: 6px; margin-left: auto; margin-right: 12px; }
+.adr-adopt-card img { height: auto; }
+@media (min-width: 1024px) { .adr-adopt-grid { grid-template-columns: repeat(5, 1fr); } .adr-adopt-card h3 { font-size: 30px; } }
+
+.adr-keepsake { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.3; }
+.adr-hero-sub + .adr-hero-sub { margin-top: 10px; }
+.adr-impact--gift .adr-impact-badge { top: -11px; }
+.adr-impact--gift .adr-impact-txt { flex: 1; }
+.adr-impact--gift .adr-impact-img { flex: none; margin-left: 0; }
+@media (max-width: 719px) {
+  .adr .adr-impact--gift a.adr-impact-card { padding: 12px; }
+  .adr-impact--gift .adr-impact-eur { font-size: 32px; margin-right: 10px; }
+  .adr-impact--gift .adr-impact-img { width: 64px; height: 52px; margin-right: 10px; }
+}
+
+/* Hero a ancho completo con el texto encima, también en escritorio (18/12/2026) */
+@media (min-width: 720px) {
+  .adr-hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--cream); background: var(--ink); padding: calc(var(--nav-h) + 48px) 0 64px; }
+  .adr-hero-inner { display: block; width: 100%; }
+  .adr-hero-inner > * { max-width: 640px; }
+  .adr-hero-inner > .adr-hero-photo { position: absolute; inset: 0; z-index: -1; max-width: none; }
+  .adr-hero-photo img { height: 100%; aspect-ratio: auto; border-radius: 0; transform: none; box-shadow: none; object-position: 50% 30%; }
+  .adr-hero-photo::after { display: block; background: linear-gradient(90deg, rgba(22,35,27,0.78) 0%, rgba(22,35,27,0.45) 45%, rgba(22,35,27,0) 75%), linear-gradient(180deg, rgba(22,35,27,0.05) 30%, rgba(22,35,27,0.7) 100%); }
+  .adr-hero h1, .adr-hero h1 em { color: rgb(249,245,235); text-shadow: 0 2px 24px rgba(0,0,0,0.3); }
+  .adr-hero h1 { font-size: clamp(84px, 9vw, 136px); }
+  .adr-hero-lead { font-size: 38px; }
+  .adr-hero-sub { color: rgba(249,245,235,0.9); }
+  .adr-hero-ctas { max-width: 640px; }
+  .adr-hero .adr-btn--glass { background: rgba(249,245,235,0.16); color: var(--cream); border-color: rgba(249,245,235,0.6); }
+}
+@media (min-width: 720px) {
+  .adr-hero { overflow: hidden; }
+  .adr-hero-inner > .adr-hero-photo { top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; overflow: hidden; }
+  .adr-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .adr-fire { position: relative; z-index: 1; }
+}
+
+/* Donación en dos columnas en escritorio: todo en una pantalla (18/12/2026) */
+@media (min-width: 1024px) {
+  .adr-donate { padding: 48px 0; }
+  .adr-donate .adr-wrap { max-width: 1180px; }
+  .adr-donate-box { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-content: center; padding: 32px 40px; text-align: left; }
+  .adr-donate-box > * { grid-column: 1; }
+  .adr-donate-box > .adr-impact--gift { grid-column: 2; grid-row: 1 / span 20; align-self: center; gap: 10px; }
+  .adr-donate-box .adr-gift-photo { margin-bottom: 14px; }
+  .adr-donate-box .adr-gift-photo img { height: clamp(140px, 24vh, 260px); object-fit: cover; }
+  .adr-donate-box .adr-h2 { text-align: left; font-size: clamp(40px, 4vw, 56px); margin-bottom: 8px; }
+  .adr-donate-box .adr-keepsake, .adr-donate-box .adr-fine, .adr-donate-box .adr-secure, .adr-donate-box .adr-bigger { text-align: left; }
+  .adr-donate-box .adr-secure { justify-content: flex-start; }
+  .adr-donate-cta { margin-top: 14px; min-height: 54px; }
+  .adr .adr-impact--gift a.adr-impact-card { padding: 9px 16px; }
+  .adr-impact--gift .adr-impact-eur { font-size: 38px; }
+  .adr-impact--gift .adr-impact-img { width: 72px; height: 50px; }
+}
+
+/* Quantitats en 3 targetes (50 / 100 destacada / 500) + targeta horitzontal «un altre import» (18/12/2026, Manuel) */
+.adr .adr-impact--gift { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: stretch; margin-top: 18px; }
+.adr .adr-impact--gift a.adr-impact-card { flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; gap: 8px; padding: 18px 8px 14px; height: 100%; border: 1px solid var(--line); background: #fff; }
+.adr-impact--gift .adr-impact-eur { margin-right: 0; font-size: 32px; }
+.adr-impact--gift .adr-impact-txt { text-align: center; flex: none; font-size: 13px; line-height: 1.3; }
+.adr-impact--gift .adr-impact-img { width: 100%; height: 64px; margin: 0; }
+.adr .adr-impact--gift a.adr-impact-card--top { background: var(--berry); border-color: var(--berry); color: #fff; margin: -10px 0; height: calc(100% + 20px); padding-top: 28px; box-shadow: 0 14px 28px -16px rgba(176, 42, 36, .8); }
+.adr-impact--gift .adr-impact-card--top .adr-impact-eur { color: #fff; }
+.adr-impact--gift .adr-impact-card--top .adr-impact-txt { color: rgba(255, 255, 255, .92); }
+.adr-impact--gift .adr-impact-card--top .adr-impact-badge { background: var(--gold); color: var(--ink); top: -11px; }
+.adr-impact--gift .adr-impact-other { grid-column: 1 / -1; margin-top: 10px; }
+.adr .adr-impact--gift .adr-impact-other a.adr-impact-card { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; padding: 14px 16px; gap: 12px; }
+.adr-impact--gift .adr-impact-other .adr-impact-eur { font-size: 22px; line-height: 1.1; white-space: normal; }
+.adr-impact--gift .adr-impact-other .adr-impact-txt { text-align: right; white-space: nowrap; }
+.adr-impact--gift .adr-impact-other .adr-impact-txt::after { content: " →"; }
+@media (min-width: 720px) {
+  .adr .adr-impact--gift { gap: 14px; }
+  .adr-impact--gift .adr-impact-eur { font-size: 44px; }
+  .adr-impact--gift .adr-impact-txt { font-size: 15px; }
+  .adr-impact--gift .adr-impact-img { height: 96px; }
+  .adr-impact--gift .adr-impact-other .adr-impact-eur { font-size: 28px; }
+}
+@media (max-width: 719px) {
+  .adr-impact--gift .adr-impact-other .adr-impact-eur { font-size: 19px; min-width: 0; flex: 1; }
+  .adr-impact--gift .adr-impact-other .adr-impact-txt { flex: none; font-size: 13px; }
+  .adr .adr-impact--gift .adr-impact-other a.adr-impact-card { padding: 12px; gap: 8px; }
+}
+
+/* Quantitats tipus «pricing»: sense fotos, amb punts clau; secció en 1 columna (18/12/2026, Manuel) */
+.adr .adr-impact--gift { grid-template-columns: 1fr; gap: 14px; }
+.adr .adr-impact--gift a.adr-price { align-items: stretch; text-align: left; padding: 22px 20px 20px; gap: 6px; }
+.adr .adr-impact--gift a.adr-price.adr-impact-card--top { margin: 0; height: 100%; padding-top: 28px; }
+.adr-impact--gift .adr-price .adr-impact-eur { font-size: 46px; }
+.adr-price-name { font: 600 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-70); }
+.adr-price-list { list-style: none; margin: 12px 0 18px; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 9px; font-size: 15px; line-height: 1.35; }
+.adr-impact .adr-price-list li { display: block; position: relative; padding-left: 24px; }
+.adr-price-list li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--green-dark); }
+.adr-price-cta { margin-top: auto; display: block; text-align: center; padding: 12px; border-radius: 8px; border: 1.5px solid var(--ink); font: 600 16px/1.2 var(--sans); }
+.adr-impact-card--top .adr-price-name { color: rgba(255, 255, 255, .85); }
+.adr-impact-card--top .adr-price-list { border-top-color: rgba(255, 255, 255, .35); color: #fff; }
+.adr-impact-card--top .adr-price-list li::before { color: var(--gold); }
+.adr-impact-card--top .adr-price-cta { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+@media (min-width: 720px) {
+  .adr .adr-impact--gift { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .adr .adr-impact--gift a.adr-price.adr-impact-card--top { margin: -12px 0; height: calc(100% + 24px); padding-top: 34px; }
+  .adr-impact--gift .adr-price .adr-impact-eur { font-size: 54px; }
+}
+@media (min-width: 1024px) {
+  .adr-donate .adr-wrap { max-width: 1040px; }
+  .adr-donate-box { display: block; text-align: center; }
+  .adr-donate-box > .adr-impact--gift { margin: 30px 0 8px; }
+  .adr-donate-box .adr-h2, .adr-donate-box .adr-keepsake, .adr-donate-box .adr-fine, .adr-donate-box .adr-secure, .adr-donate-box .adr-bigger { text-align: center; }
+  .adr-donate-box .adr-gift-photo figcaption { text-align: center; }
+  .adr-donate-box .adr-donate-cta { max-width: 420px; margin-left: auto; margin-right: auto; }
+}
+
+/* Foto del xotet al costat del text «Na Jule fa cada xotet a mà», 30/70 (18/12/2026, Manuel) */
+.adr-keepsake-row { display: grid; grid-template-columns: 3fr 7fr; gap: 16px; align-items: center; margin: 20px 0 6px; text-align: left; }
+.adr-keepsake-row figure { margin: 0; }
+.adr-keepsake-row img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; }
+.adr-keepsake-row figcaption { font-size: 11px; line-height: 1.25; color: var(--ink-70); margin-top: 5px; }
+.adr-keepsake-row .adr-keepsake, .adr-donate-box .adr-keepsake-row .adr-keepsake { margin: 0; text-align: left; }
+@media (min-width: 720px) { .adr-keepsake-row { max-width: 640px; margin-left: auto; margin-right: auto; gap: 24px; } .adr-keepsake-row .adr-keepsake { font-size: 22px; } }
+/* Foto del xotet més petita (18/12/2026, Manuel) */
+.adr-keepsake-row { grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
+@media (min-width: 720px) { .adr-keepsake-row { grid-template-columns: 110px minmax(0, 1fr); max-width: 600px; gap: 20px; } }
+/* Llaç vermell de regal a la targeta de 100 € (18/12/2026, Manuel) */
+.adr .adr-impact--gift a.adr-price.adr-impact-card--top { position: relative; overflow: visible; }
+.adr-impact--gift a.adr-price.adr-impact-card--top::after {
+  content: ""; position: absolute; top: -26px; right: -16px; width: 84px; height: 70px; transform: rotate(12deg); pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .25));
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M56 46 40 92l14-8 8 14 6-48z' fill='%23a50d1f'/%3E%3Cpath d='M64 46l16 46-14-8-8 14-6-48z' fill='%23b8101f'/%3E%3Cpath d='M58 40C40 8 8 6 6 26c-2 22 28 30 52 18z' fill='%23d81e2c'/%3E%3Cpath d='M62 40c18-32 50-34 52-14 2 22-28 30-52 18z' fill='%23d81e2c'/%3E%3Cpath d='M56 40C42 22 22 18 16 28c-5 10 18 16 40 14z' fill='%23a50d1f'/%3E%3Cpath d='M64 40c14-18 34-22 40-12 5 10-18 16-40 14z' fill='%23a50d1f'/%3E%3Crect x='49' y='30' width='22' height='24' rx='7' fill='%23e8323f'/%3E%3C/svg%3E");
+}
+@media (max-width: 719px) { .adr-impact--gift a.adr-price.adr-impact-card--top::after { right: -8px; width: 72px; height: 60px; top: -22px; } }
+
+/* Objectiu centrat amb dos botons + secció pròpia de soci fundador (18/12/2026, Manuel) */
+.adr-launch .adr-wrap, .adr-founder .adr-wrap { text-align: center; }
+.adr-launch .adr-intro, .adr-founder .adr-intro { margin-left: auto; margin-right: auto; }
+.adr-launch-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+.adr-launch-ctas .adr-btn { flex: 1 1 220px; max-width: 320px; }
+.adr-founder .adr-intro { max-width: 720px; margin-bottom: 28px; }
+.adr-founder .adr-btn { display: inline-flex; min-width: 240px; justify-content: center; }
+/* Caixa de donació a tot l'ample del contingut des de 720px (18/12/2026, Manuel) */
+@media (min-width: 720px) { .adr .adr-donate-box { max-width: none; margin-left: 0; margin-right: 0; } .adr-donate .adr-wrap { max-width: 1040px; } }
+
+/* Dues línies de context sota «Fes un regal al ramat» (18/12/2026, Manuel) */
+.adr-donate-lead, .adr-donate-box .adr-donate-lead { max-width: 640px; margin: 6px auto 30px; text-align: center; font-size: 17px; line-height: 1.45; color: var(--ink-70); }
+/* Secció de donació: sense peus de foto; context en 2 línies a escriptori (18/12/2026, Manuel) */
+.adr-donate-box .adr-gift-photo figcaption, .adr-keepsake-row figcaption { display: none; }
+.adr-donate-lead, .adr-donate-box .adr-donate-lead { max-width: 760px; }
+@media (min-width: 720px) { .adr-donate-lead, .adr-donate-box .adr-donate-lead { margin-bottom: 48px; } }
+
+/* «Un altre import» en negre amb lletres blanques; nota de FIM sota les targetes (18/12/2026, Manuel) */
+.adr .adr-impact--gift .adr-impact-other a.adr-impact-card { background: var(--ink); border-color: var(--ink); color: #fff; }
+.adr-impact--gift .adr-impact-other .adr-impact-eur, .adr-impact--gift .adr-impact-other .adr-impact-txt { color: #fff; }
+.adr-donate-box .adr-fine--fim { margin: 14px auto 4px; max-width: 760px; text-align: center; }
+/* Foto + text del xotet dins una targeta grisa (18/12/2026, Manuel) */
+.adr-keepsake-row { background: var(--sand); border-radius: 8px; padding: 14px; margin: 22px 0 18px; }
+@media (min-width: 720px) { .adr-keepsake-row { padding: 18px 24px 18px 18px; max-width: 660px; margin: 26px auto 22px; } }
+/* Lletra petita al mateix ample que el botó negre (18/12/2026, Manuel) */
+.adr-donate-box .adr-fine--fim { max-width: none; margin-left: 0; margin-right: 0; }
+/* Títols (h2) i sobretítols centrats a totes les seccions (18/12/2026, Manuel) */
+.adr .adr-section .adr-eyebrow { display: flex; justify-content: center; text-align: center; }
+.adr .adr-section .adr-h2 { text-align: center; margin-left: auto; margin-right: auto; }
+/* Paràgrafs d'introducció centrats sota els títols (18/12/2026, Manuel) */
+.adr .adr-section .adr-intro { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* «On van els doblers» amb fons verd (18/12/2026, Manuel) */
+.adr .adr-funds { background: rgb(62, 138, 68); color: rgb(249, 245, 235); border-top: 0; }
+.adr .adr-funds .adr-eyebrow, .adr .adr-funds .adr-h2, .adr .adr-funds .adr-h2 em, .adr .adr-funds .adr-intro, .adr .adr-funds > .adr-wrap > .adr-fine { color: rgb(249, 245, 235); }
+.adr .adr-funds .adr-eyebrow { opacity: .85; }
+.adr .adr-funds .adr-why li { background: #fff; color: var(--ink); border-color: transparent; }
+
+/* Reproductor dins la pàgina amb play al centre, tipus YouTube (18/12/2026, Manuel) */
+.adr-player { position: relative; margin-top: 20px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
+.adr-player video { display: block; width: 100%; height: 100%; background: #000; }
+.adr-player .adr-vthumb { position: absolute; inset: 0; margin: 0; padding: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; align-items: center; justify-content: center; }
+.adr-player .adr-vthumb[hidden] { display: none; }
+.adr-player .adr-vthumb::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 40%); }
+.adr-vthumb .adr-vplay { position: relative; width: 84px; height: 58px; padding: 0; border-radius: 16px; background: rgba(20, 20, 20, .82); transition: background .15s, transform .15s; }
+.adr-vthumb .adr-vplay::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-40%, -50%); border-style: solid; border-width: 13px 0 13px 22px; border-color: transparent transparent transparent #fff; }
+.adr-vthumb:hover .adr-vplay, .adr-vthumb:focus-visible .adr-vplay { background: #f00; transform: scale(1.06); }
+.adr-vthumb .adr-vdur { position: absolute; right: 12px; bottom: 12px; padding: 3px 6px; border-radius: 4px; background: rgba(0, 0, 0, .8); color: #fff; font: 600 13px/1.2 var(--sans); }
+@media (max-width: 719px) { .adr-vthumb .adr-vplay { width: 68px; height: 48px; border-radius: 13px; } }
+
+/* Barra inferior a la miniatura: línia de temps + play + temps (18/12/2026, Manuel) */
+.adr-vthumb .adr-vbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px 12px; background: none; border-radius: 0; color: #fff; }
+.adr-vthumb .adr-vline { position: absolute; left: 16px; right: 16px; bottom: 44px; height: 4px; padding: 0; border-radius: 2px; background: rgba(255, 255, 255, .35); }
+.adr-vthumb .adr-vline::before { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #f00; }
+.adr-vthumb .adr-vbtn { width: 0; height: 0; padding: 0; border-radius: 0; background: none; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+.adr-vthumb .adr-vtime { padding: 0; background: none; border-radius: 0; color: #fff; font: 500 13px/1 var(--sans); }
+.adr-player .adr-vthumb::before { background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 45%); }
+
+/* «El ramat, en marxa» amb fons groc (18/12/2026, Manuel) */
+.adr .adr-yellow { background: rgb(246, 196, 69); border-top: 0; }
+.adr .adr-yellow .adr-eyebrow, .adr .adr-yellow .adr-h2, .adr .adr-yellow .adr-h2 em, .adr .adr-yellow .adr-cap { color: var(--ink); }
+
+/* «Quatre retorns» + «Com es fa un tallafoc viu» en una sola secció (18/12/2026, Manuel) */
+.adr-sub { margin-top: 56px; }
+.adr .adr-section .adr-sub .adr-h2 { font-size: clamp(30px, 4vw, 44px); }
+.adr-sub + .adr-part { margin-top: 20px; text-align: center; }

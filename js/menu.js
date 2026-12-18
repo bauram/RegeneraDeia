@@ -11,6 +11,20 @@
   var links = nav.querySelector('[data-framer-name="Links"]');
   if (!box || !links) return;
 
+  /* Campanya Guerrilla Grazing: enllaç al menú (18/12/2026) */
+  (function () {
+    var first = links.querySelector('[data-framer-component-type="RichTextContainer"]');
+    if (!first || links.querySelector('.rd-gg')) return;
+    var ca = document.documentElement.lang === 'ca';
+    var item = first.cloneNode(true), a = item.querySelector('a');
+    if (!a) return;
+    item.classList.add('rd-gg');
+    a.textContent = 'Guerrilla Grazing';
+    a.setAttribute('href', ca ? '/ca/amics-del-ramat' : '/amics-del-ramat');
+    a.removeAttribute('aria-current');
+    links.insertBefore(item, first);
+  })();
+
   var css = document.createElement('style');
   css.textContent =
     '.rd-burger{display:none}' +

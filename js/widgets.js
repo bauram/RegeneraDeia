@@ -146,3 +146,38 @@
     });
   });
 })();
+
+
+/* Campanya Guerrilla Grazing: finestra emergent a la portada (18/12/2026). Una vegada per sessió. */
+(function () {
+  if (!/^\/(ca\/?)?(index(\.html)?)?$/.test(location.pathname)) return;
+  try { if (sessionStorage.getItem('rd-gg-pop')) return; } catch (e) {}
+  var ca = document.documentElement.lang === 'ca';
+  var T = ca
+    ? { eb: 'Campanya de Nadal', t: 'Aquestes festes, regala <em>tallafocs vius</em> a Deià', p: 'Volem recaptar 100.000 € perquè un ramat ajudi a protegir Deià del foc.', b: 'Fes un regal al ramat', x: 'Tanca', alt: 'Ovelles del ramat entre oliveres, a Deià', href: '/ca/amics-del-ramat', img: '/images/amics-del-ramat/ovelles-800.jpg' }
+    : { eb: 'Christmas campaign', t: 'This festive season, give Deià <em>living firebreaks</em>', p: 'We’re raising €100,000 so a flock can help protect Deià from fire.', b: 'Give a gift to the flock', x: 'Close', alt: 'Sheep from the flock among olive trees in Deià', href: '/amics-del-ramat', img: '/images/amics-del-ramat/ovelles-800.jpg' };
+  var css = document.createElement('style');
+  css.textContent =
+    '.rd-pop{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:16px;background:rgba(10,20,14,.6);opacity:0;transition:opacity .25s}' +
+    '.rd-pop.is-on{opacity:1}' +
+    '.rd-pop-box{position:relative;width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;background:rgb(249,245,235);color:rgb(22,35,27);border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);font-family:Inter,system-ui,sans-serif}' +
+    '.rd-pop-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px 12px 0 0}' +
+    '.rd-pop-txt{padding:22px 24px 26px;text-align:center}' +
+    '.rd-pop-eb{font:600 12px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgb(21,122,61);margin:0 0 10px}' +
+    '.rd-pop-t{font:400 34px/1.02 "Instrument Serif",Georgia,serif;margin:0 0 12px}.rd-pop-t em{font-style:italic;color:rgb(62,138,68)}' +
+    '.rd-pop-p{font-size:16px;line-height:1.45;margin:0 0 20px;color:rgba(22,35,27,.78)}' +
+    '.rd-pop-b{display:block;background:rgb(246,196,69);color:rgb(22,35,27);font:600 17px/1.2 Inter,system-ui,sans-serif;padding:15px 20px;border-radius:8px;text-decoration:none}' +
+    '.rd-pop-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(22,35,27,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer}';
+  var pop = document.createElement('div');
+  pop.className = 'rd-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-label', 'Guerrilla Grazing');
+  pop.innerHTML = '<div class="rd-pop-box"><button type="button" class="rd-pop-x" aria-label="' + T.x + '">&times;</button><img src="' + T.img + '" alt="' + T.alt + '">' +
+    '<div class="rd-pop-txt"><p class="rd-pop-eb">' + T.eb + '</p><p class="rd-pop-t">' + T.t + '</p><p class="rd-pop-p">' + T.p + '</p><a class="rd-pop-b" href="' + T.href + '">' + T.b + '</a></div></div>';
+  function close() { try { sessionStorage.setItem('rd-gg-pop', '1'); } catch (e) {} pop.classList.remove('is-on'); setTimeout(function () { pop.remove(); }, 250); document.removeEventListener('keydown', esc); }
+  function esc(e) { if (e.key === 'Escape') close(); }
+  pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('.rd-pop-x')) close(); });
+  pop.querySelector('.rd-pop-b').addEventListener('click', function () { try { sessionStorage.setItem('rd-gg-pop', '1'); } catch (e) {} });
+  setTimeout(function () {
+    document.head.appendChild(css); document.body.appendChild(pop); document.addEventListener('keydown', esc);
+    requestAnimationFrame(function () { pop.classList.add('is-on'); });
+  }, 1500);
+})();
