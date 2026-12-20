@@ -124,6 +124,42 @@ var CAMPAIGN = {
   btn.addEventListener('click', function () { btn.hidden = true; v.play().catch(function () {}); v.focus(); });
 })();
 
+/* Vídeo en lightbox: s'obre sol si s'arriba amb #video (enllaç del correu, /video) */
+(function () {
+  var src = document.querySelector('.adr-player video');
+  if (!src) return;
+  var en = document.documentElement.lang === 'en', lb = null;
+  function close() {
+    if (!lb) return;
+    lb.querySelector('video').pause(); lb.remove(); lb = null;
+    document.documentElement.style.overflow = '';
+    if (location.hash === '#video') history.replaceState(null, '', location.pathname + location.search);
+  }
+  function open() {
+    if (lb) return;
+    lb = document.createElement('div');
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Guerrilla Grazing');
+    lb.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(11,18,32,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px';
+    lb.innerHTML = '<button type="button" data-x style="position:fixed;top:12px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:26px;line-height:44px;cursor:pointer" aria-label="' + (en ? 'Close' : 'Tanca') + '">×</button>' +
+      '<div style="position:relative;width:100%;max-width:min(1100px,calc((100vh - 100px)*16/9));border-radius:12px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)">' +
+      '<video controls playsinline autoplay preload="auto" style="display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000"></video>' +
+      '<button type="button" data-s hidden style="position:absolute;left:50%;top:16px;transform:translateX(-50%);border:0;border-radius:999px;background:#1D9E75;color:#fff;font:700 15px/1 Inter,Arial,sans-serif;padding:12px 20px;cursor:pointer">🔊 ' + (en ? 'Turn sound on' : 'Activa el so') + '</button></div>';
+    document.body.appendChild(lb);
+    document.documentElement.style.overflow = 'hidden';
+    var v = lb.querySelector('video'), s = lb.querySelector('[data-s]');
+    v.poster = src.poster; v.src = src.currentSrc || src.src; src.pause();
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { v.muted = true; s.hidden = false; v.play().catch(function () { s.hidden = true; }); });
+    s.addEventListener('click', function () { v.muted = false; v.play(); s.hidden = true; });
+    v.addEventListener('volumechange', function () { if (!v.muted) s.hidden = true; });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.hasAttribute('data-x')) close(); });
+    lb.querySelector('[data-x]').focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  window.addEventListener('hashchange', function () { if (location.hash === '#video') open(); });
+  if (location.hash === '#video') open();
+})();
+
 /* A les vistes d'esborrany (no a regeneradeia.com) no es cobra res */
 (function () {
   if (!/--regenerde\.netlify\.app$/.test(location.hostname)) return;

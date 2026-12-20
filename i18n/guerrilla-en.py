@@ -31,7 +31,7 @@ T = [
 # vídeo
 ('El projecte en vídeo', 'The project on video'),
 ('Àngel i Jule <em>ho expliquen</em>', 'Àngel and Jule <em>explain it</em>'),
-('Mira el vídeo · 1:40', 'Watch the video · 1:40'),
+('Mira el vídeo · 1:36', 'Watch the video · 1:36'),
 ('Vídeo de Guerrilla Grazing', 'Guerrilla Grazing video'),
 # objetivo
 ('>L’objectiu<', '>The goal<'),
