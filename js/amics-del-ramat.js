@@ -148,9 +148,15 @@ var CAMPAIGN = {
     document.documentElement.style.overflow = 'hidden';
     var v = lb.querySelector('video'), s = lb.querySelector('[data-s]');
     v.poster = src.poster; v.src = src.currentSrc || src.src; src.pause();
+    v.muted = false; v.volume = 1;
     var p = v.play();
     if (p && p.catch) p.catch(function () { v.muted = true; s.hidden = false; v.play().catch(function () { s.hidden = true; }); });
-    s.addEventListener('click', function () { v.muted = false; v.play(); s.hidden = true; });
+    /* Si el navegador bloqueja el so, el primer clic damunt el vídeo l'activa i torna a començar */
+    v.parentNode.addEventListener('click', function (e) {
+      if (s.hidden || !v.muted) return;
+      e.preventDefault(); e.stopPropagation();
+      v.muted = false; v.volume = 1; v.currentTime = 0; v.play(); s.hidden = true;
+    }, true);
     v.addEventListener('volumechange', function () { if (!v.muted) s.hidden = true; });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target.hasAttribute('data-x')) close(); });
     lb.querySelector('[data-x]').focus();
