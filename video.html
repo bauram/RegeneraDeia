@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guerrilla Grazing · Video · Regenera Deià</title>
+<meta name="description" content="Àngel and Jule explain Guerrilla Grazing: living firebreaks for Deià.">
+<meta property="og:title" content="Guerrilla Grazing · Regenera Deià">
+<meta property="og:image" content="https://regeneradeia.com/images/amics-del-ramat/video-web-poster.jpg">
+<link rel="icon" href="/favicon.ico">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#0B1220;color:#fff;font-family:Inter,Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:56px 16px 24px}
+.close{position:fixed;top:12px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:44px;text-align:center;text-decoration:none}
+.close:hover{background:rgba(255,255,255,.25)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9FE1CB;margin:0 0 12px;text-align:center}
+.stage{position:relative;width:100%;max-width:min(1100px,calc((100vh - 230px)*16/9));border-radius:16px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.sound{position:absolute;left:50%;top:16px;transform:translateX(-50%);border:0;border-radius:999px;background:#1D9E75;color:#fff;font:700 15px/1 Inter,Arial,sans-serif;padding:12px 20px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.sound[hidden]{display:none}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 0}
+.btn{display:inline-block;border-radius:10px;padding:14px 22px;font-size:16px;font-weight:700;text-decoration:none}
+.green{background:#1D9E75;color:#fff}
+.white{background:#fff;color:#0B1220}
+</style>
+</head>
+<body>
+<a class="close" id="close" href="/guerrilla-grazing" aria-label="Close">×</a>
+<p class="kicker" id="kicker">Guerrilla Grazing · Àngel and Jule explain it</p>
+<div class="stage">
+  <video id="v" controls playsinline autoplay preload="auto" poster="/images/amics-del-ramat/video-web-poster.jpg"></video>
+  <button class="sound" id="sound" hidden>🔊 Turn sound on</button>
+</div>
+<div class="cta">
+  <a class="btn green" id="donate" href="/guerrilla-grazing#dona">Make a donation →</a>
+  <a class="btn white" id="more" href="/guerrilla-grazing">Discover the whole campaign →</a>
+</div>
+<script>
+(function(){
+  var ca=/(^|[?&])lang=ca(&|$)/.test(location.search);
+  var v=document.getElementById('v'),s=document.getElementById('sound');
+  if(ca){
+    document.documentElement.lang='ca';
+    document.title='Guerrilla Grazing · Vídeo · Regenera Deià';
+    document.getElementById('kicker').textContent="Guerrilla Grazing · N'Àngel i na Jule ho expliquen";
+    document.getElementById('close').href='/ca/amics-del-ramat';
+    document.getElementById('close').setAttribute('aria-label','Tanca');
+    document.getElementById('donate').href='/ca/amics-del-ramat#dona';
+    document.getElementById('donate').textContent='Fes una donació →';
+    document.getElementById('more').href='/ca/amics-del-ramat';
+    document.getElementById('more').textContent='Descobreix tota la campanya →';
+    s.textContent='🔊 Activa el so';
+  }
+  v.src='/images/amics-del-ramat/'+(ca?'video-web-ca2.mp4':'video-web-en.mp4');
+  // Amb so si el navegador ho permet; si no, comença sense so i ofereix activar-lo.
+  var p=v.play();
+  if(p&&p.catch){p.catch(function(){v.muted=true;s.hidden=false;v.play().catch(function(){s.hidden=true;});});}
+  s.addEventListener('click',function(){v.muted=false;v.play();s.hidden=true;});
+  v.addEventListener('volumechange',function(){if(!v.muted)s.hidden=true;});
+})();
+</script>
+</body>
+</html>
