@@ -37,6 +37,7 @@ for f in pages():
                lambda m: m.group(1) + '../' + m.group(2) + m.group(3), s)
     s = s.replace('</head>', '<link rel="alternate" hreflang="en" href="/%s"></head>' % rel, 1)
     s = add_script(s, '../' + up)
+    s = s.replace('/informes/water-report-deia.pdf', '/informes/diagnostic-aigua-deia.pdf')
     out = os.path.join(ROOT, 'ca', rel)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(s)
